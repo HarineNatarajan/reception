@@ -1,0 +1,1180 @@
+:root{--kumkum:#8e1326;--gold:#e6bd63;--silk:#fff3d6;--leaf:#1f4d32;color:#3a1710;font:17px/1.5 Eczar,serif}
+*{box-sizing:border-box;margin:0}body{overflow:hidden;background:#1a1438}
+h1,h2{font-family:Kavivanar,cursive;color:var(--kumkum);line-height:1.15;margin-bottom:.4em}h1{font-size:2.4rem}
+.world,.flat,.screen{position:fixed;inset:0}.flat{background:center/cover;transition:background-image 1s}
+main{position:relative;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;outline:0}
+section{height:100dvh;scroll-snap-align:start;display:flex;justify-content:center;align-items:flex-start;padding:calc(5dvh + env(safe-area-inset-top)) 18px 0}
+.card{width:min(100%,380px);max-height:74dvh;overflow:auto;text-align:center;padding:30px 20px 20px;background:#fff3d6ee;border:3px double #a9771f;border-radius:180px 180px 14px 14px/70px 70px 14px 14px;opacity:0;transition:opacity .6s}
+.on .card{opacity:1}
+button,a{font:inherit;display:inline-block;margin:6px 2px;padding:9px 16px;background:var(--kumkum);color:var(--silk);border:2px solid var(--gold);border-radius:30px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf)}
+input{display:block;width:100%;font:inherit;padding:6px;margin-bottom:8px;border:1px solid #a9771f;border-radius:6px}
+.count{display:flex;justify-content:space-around}.count span{display:grid}.count b{font-size:1.9rem;color:var(--leaf)}
+.map{width:100%}.map text{text-anchor:middle;font-size:13px}.map g{cursor:pointer}
+.silk{--paper:repeating-linear-gradient(45deg,#ffffff08 0 2px,#0000 2px 6px);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;background:var(--paper),radial-gradient(#7a1027,#2a030d);padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+.frame{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;box-shadow:0 18px 40px #0009,inset 0 0 40px #0005}
+.envelope{position:relative;width:min(96vw,900px);height:min(78dvh,calc(96vw*1.6));perspective:1400px}
+@media(min-width:700px){.envelope{height:min(80dvh,66vw)}}
+.envelope>*{position:absolute}
+.letter{inset:8% 7%;z-index:2;background:var(--silk);border:6px double #a9771f;text-align:center;padding-top:14%}
+.pocket{inset:0;z-index:3;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);background:repeating-radial-gradient(circle at 50% 110%,#0000 0 22px,#e6bd6318 23px 25px),linear-gradient(160deg,#8e1326,#4e0715)}
+.pocket img{position:absolute;bottom:10px;left:10px;width:24%;max-width:150px}.pocket img+img{left:auto;right:10px;transform:scaleX(-1)}
+.flap{inset:0 0 46%;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#e6bd63 0 5px,#0000 5px),linear-gradient(#a81a33,#650a1c);filter:drop-shadow(0 6px 6px #0008)}
+.band{top:calc(52% - 17px);left:0;right:0;height:34px;z-index:5;background:linear-gradient(#66061a,#e02c49 35%,#ff8798 45%,#a50d29 60%,#520312);border-block:2px solid var(--gold)}
+.emblem{top:22%;left:50%;width:96px;height:96px;margin-left:-48px;z-index:6;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fff3d6 55%,#c99a42);border:4px double #8a6420}.emblem img{width:74%}
+.ribbon{z-index:7;width:min(100%,460px);left:50%;top:52%;translate:-50% -40px;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 6px #0008);animation:shine 2s 2}
+@keyframes shine{50%{filter:brightness(1.35) drop-shadow(0 8px 6px #0008)}}
+button.grip{z-index:8;left:calc(50% - 80px);top:calc(52% - 45px);width:160px;height:180px;margin:0;background:none;border:0;touch-action:none;cursor:grab}
+.hint{color:var(--silk);text-align:center}button.link{background:none;border:0;color:var(--gold);text-decoration:underline}
+.toran{position:absolute;top:-9dvh;width:min(100%,720px)}
+.madal{--sheet:min(46dvh,420px);position:relative;width:min(78vw,370px);height:calc(var(--sheet) + 196px);margin-top:4dvh;flex:none}
+.cord{display:block;width:100%;height:44px;fill:none;stroke:#e6bd63;stroke-width:1.2}.cord circle{fill:#e6bd63}
+.rod,.bolster{position:relative;margin:0 -18px;background:linear-gradient(#5c3d0c,#fff0bd 30%,#c99a42 55%,#5c3d0c)}
+.rod{height:16px;border-radius:8px;z-index:2}
+.rod::before,.rod::after,.bolster::before,.bolster::after{content:'';position:absolute;top:50%;translate:0 -50%;width:20px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0,#c99a42 55%,#5c3d0c)}
+.rod::before,.bolster::before{left:-12px}.rod::after,.bolster::after{right:-12px}
+.unroll{overflow:hidden;position:relative;margin:-2px 4px}
+.sheet{height:var(--sheet);display:grid;place-items:center;text-align:center;background:linear-gradient(90deg,#8a642055,#0000 12% 88%,#8a642055),var(--silk);border-inline:12px solid #7c0c22;box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 7px var(--silk),inset 0 0 0 8px #a9771f}
+.sheet img{width:74px}.sheet h1{font-size:clamp(1.8rem,8vw,2.4rem)}.sheet em{display:block;font-size:.65em;font-style:normal;color:#a9771f}
+.bolster{height:42px;border-radius:21px;z-index:2;background:linear-gradient(#2b0309cc,#0000 25% 40%,#ffffff40 45%,#0000 60%,#2b0309dd),repeating-linear-gradient(#8e1326 0 22px,#d9ae55 22px 25px,#6e0f22 25px 34px);box-shadow:0 12px 20px #0008}
+.gold{color:#8e1326;text-shadow:0 1px 0 #e6bd63,0 0 14px #e6bd63aa}
+button.tassel{display:flex;flex-direction:column;align-items:center;width:80px;margin:-2px auto 0;position:relative;padding:0;background:none;border:0;border-radius:0;touch-action:none;cursor:grab}
+.tassel i{width:3px;height:38px;background:repeating-linear-gradient(#fff0bd 0 3px,#a9771f 3px 6px)}
+.tassel b{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0,#c99a42 55%,#5c3d0c)}
+.tassel s{width:30px;height:44px;margin-top:-3px;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);background:linear-gradient(#e6bd63 0 6px,#0000 6px),repeating-linear-gradient(90deg,#e02c49 0 2px,#7c0c22 2px 4px)}
+.below{min-height:84px;text-align:center;z-index:2}
+.lamp{position:absolute;bottom:0;height:20dvh;opacity:.95;pointer-events:none}.lamp.l{left:2px}.lamp.r{right:2px}
+.petal{position:absolute;top:0;width:10px;height:14px;border-radius:80% 0;background:#fff6df;pointer-events:none}
+.card{max-height:none;overflow:visible}
+.card:has(.scratch){background:linear-gradient(160deg,#7a1027,#3d0511);color:var(--silk);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;border-radius:18px;padding:20px 20px 16px;box-shadow:0 24px 50px #000a}
+.card:has(.scratch) h2{color:#f6d98c;font-size:1.45rem}
+.scratch{position:relative;overflow:hidden;width:min(100%,300px);height:min(390px,58dvh);min-height:330px;margin:0 auto 10px;border-radius:150px 150px 10px 10px;background:var(--silk);color:#3a1710;box-shadow:0 0 0 3px var(--gold),0 0 0 7px #4e0715,0 0 0 8px var(--gold)}
+.details{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 14px 10px;line-height:1.3;border:1px solid #a9771f;border-radius:inherit}
+.details img{width:54px}.details h3{font-family:Kavivanar,cursive;color:var(--kumkum);font-size:1.3rem}.when{font-size:.95rem;font-weight:600}.where{font-weight:600}.addr{font-size:.82rem}
+.details hr{width:60%;border:0;height:1px;margin:8px 0;background:linear-gradient(90deg,#0000,#a9771f,#0000)}.details a{font-size:.9rem}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.card .link{color:#a9771f;font-size:.85rem;margin:10px 0 0;padding:4px}.card:has(.scratch) .link{color:var(--gold)}
+small{display:block}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}.petal{display:none}}
+
+
+
+/* ================================================
+   ROYAL TAMIL WEDDING MADAL
+   Corrected roller alignment
+   ================================================ */
+
+.madal-screen {
+  --paper-height: min(390px, 49dvh);
+  --madal-width: clamp(280px, 38vw, 455px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent !important;
+  isolation: isolate;
+}
+
+.madal-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 225, 160, 0.12),
+    transparent 70%
+  );
+}
+
+/* REMOVE TORAN */
+.madal-toran {
+  display: none !important;
+}
+
+/* MAIN COMPOSITION */
+.madal-composition {
+  position: relative;
+  isolation: isolate;
+
+  width: var(--madal-width);
+  height: calc(var(--paper-height) + 100px);
+
+  margin-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  filter:
+    drop-shadow(0 17px 18px rgba(35, 8, 12, 0.4))
+    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+}
+
+/* HANGING THREAD */
+.madal-hanging-thread {
+  position: relative;
+  z-index: 4;
+
+  width: 100px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+}
+
+.madal-hanging-thread::before,
+.madal-hanging-thread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+
+  width: 2px;
+  height: 36px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    90deg,
+    #805326,
+    #fff0bd,
+    #a57537
+  );
+}
+
+.madal-hanging-thread::before {
+  left: 49px;
+  transform: rotate(-32deg);
+  transform-origin: top;
+}
+
+.madal-hanging-thread::after {
+  right: 49px;
+  transform: rotate(32deg);
+  transform-origin: top;
+}
+
+.madal-hanging-thread span {
+  position: absolute;
+  top: 20px;
+
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff5d0,
+    #c08c42 65%,
+    #70471e
+  );
+}
+
+/* MATCHING WOODEN ROLLERS */
+.madal-top-rod,
+.madal-bottom-rod {
+  width: 105%;
+  height: 22px;
+  flex-shrink: 0;
+
+  border: 1px solid #e5bd72;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    180deg,
+    #f4d18a 0%,
+    #c18a42 22%,
+    #75451f 48%,
+    #4b2812 65%,
+    #d5a45d 88%,
+    #f1d092 100%
+  );
+
+  box-shadow:
+    0 4px 8px #16090080,
+    inset 0 2px 3px #fff4c866,
+    inset 0 -3px 4px #32160680;
+}
+
+/* TOP ROLLER */
+.madal-top-rod {
+  position: relative;
+  z-index: 5;
+}
+
+.madal-rod-finial {
+  position: absolute;
+  top: -4px;
+
+  width: 26px;
+  height: 28px;
+
+  border: 2px solid #e5bd72;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff5d2,
+    #d4a653 55%,
+    #75471f
+  );
+
+  box-shadow: 0 2px 4px #1e12074d;
+}
+
+.madal-rod-finial.left {
+  left: -12px;
+}
+
+.madal-rod-finial.right {
+  right: -12px;
+}
+
+.madal-rod-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -55%);
+
+  color: #fff0bd;
+  font-size: 15px;
+  text-shadow: 0 1px 2px #70451f;
+}
+
+/* UNROLLING PAPER WINDOW */
+.madal-scroll-window {
+  position: absolute;
+  z-index: 3;
+
+  top: 60px;
+  left: 3%;
+
+  width: 94%;
+  height: 0;
+  max-height: var(--paper-height);
+
+  overflow: hidden;
+  flex-shrink: 0;
+
+  will-change: height;
+}
+
+/* MAROON PAPER */
+.madal-scroll-paper {
+  position: relative;
+
+  width: 100%;
+  height: var(--paper-height);
+  min-height: var(--paper-height);
+
+  padding: 9px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(155, 54, 67, 0.35),
+      transparent 72%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 225, 170, 0.025) 0px,
+      rgba(255, 225, 170, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(
+      105deg,
+      #470d19 0%,
+      #681525 15%,
+      #852137 48%,
+      #681525 85%,
+      #470d19 100%
+    );
+
+  border: 1px solid #d9b16b;
+
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.09),
+    inset 0 0 20px rgba(35, 3, 10, 0.4);
+}
+
+/* GOLD BORDER */
+.madal-scroll-border {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid #e6c47f;
+  outline: 1px solid rgba(230, 189, 99, 0.45);
+  outline-offset: -6px;
+}
+
+.madal-scroll-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    rgba(30, 0, 6, 0.2),
+    transparent 8%,
+    transparent 92%,
+    rgba(30, 0, 6, 0.2)
+  );
+}
+
+/* PAPER CONTENT */
+.madal-content {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 24px 18px 20px;
+}
+
+/* CORNER ORNAMENTS */
+.madal-corner {
+  position: absolute;
+
+  color: #f0d08e;
+  font-size: 25px;
+  opacity: 0.95;
+  line-height: 1;
+
+  text-shadow: 0 1px 3px rgba(25, 3, 5, 0.6);
+}
+
+.madal-corner.top-left {
+  top: 9px;
+  left: 10px;
+}
+
+.madal-corner.top-right {
+  top: 9px;
+  right: 10px;
+  transform: scaleX(-1);
+}
+
+.madal-corner.bottom-left {
+  bottom: 9px;
+  left: 10px;
+  transform: rotate(180deg);
+}
+
+.madal-corner.bottom-right {
+  bottom: 9px;
+  right: 10px;
+  transform: rotate(180deg) scaleX(-1);
+}
+
+/* TOP DECORATION */
+.madal-top-decoration {
+  position: absolute;
+  top: 16px;
+  left: 17%;
+  right: 17%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #f0ce85;
+}
+
+.madal-top-decoration span {
+  height: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c99b51,
+    #ffe7ad,
+    #c99b51,
+    transparent
+  );
+}
+
+.madal-top-decoration b {
+  color: #ffe7ad;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* LOTUS */
+.madal-lotus-art {
+  width: clamp(48px, 6vw, 70px);
+  height: clamp(48px, 6vw, 70px);
+
+  object-fit: contain;
+  margin-bottom: 8px;
+
+  filter:
+    drop-shadow(0 3px 4px rgba(20, 0, 5, 0.4))
+    drop-shadow(0 0 5px rgba(245, 203, 130, 0.2));
+}
+
+/* REVEALED TEXT */
+.madal-revealed-content {
+  position: relative;
+  z-index: 4;
+
+  width: 100%;
+  color: #f8dda5;
+
+  text-shadow: 0 1px 3px rgba(20, 0, 5, 0.45);
+}
+
+.madal-blessing {
+  font-family: Georgia, serif;
+  font-size: clamp(9px, 1vw, 12px);
+  letter-spacing: 2px;
+
+  color: #e9c47f;
+  margin: 0 0 10px;
+}
+
+.madal-intro {
+  font-family: Georgia, serif;
+  font-size: clamp(11px, 1.3vw, 15px);
+  font-style: italic;
+
+  color: #f4dba9;
+  margin: 0 0 12px;
+}
+/* COUPLE NAMES — INDIVIDUAL BACKGROUNDS */
+.madal-revealed-content h1.madal-names {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+  background: transparent !important;
+}
+
+.madal-revealed-content h1.madal-names > span {
+  display: inline-block !important;
+  width: fit-content !important;
+  max-width: 100%;
+  flex: 0 1 auto;
+
+  padding: 5px 20px;
+  margin: 0 auto;
+
+  background: linear-gradient(
+    90deg,
+    rgba(230, 189, 99, 0.08),
+    rgba(230, 189, 99, 0.38),
+    rgba(230, 189, 99, 0.08)
+  ) !important;
+
+  border-top: 1px solid #e6bd63;
+  border-bottom: 1px solid #e6bd63;
+  border-radius: 8px;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.madal-revealed-content h1.madal-names > i {
+  display: block;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+}
+.madal-gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 12px auto;
+
+  color: #f5d58e;
+}
+
+.madal-gold-divider span {
+  width: 42px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c39449,
+    #ffe4a6
+  );
+}
+
+.madal-gold-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.madal-gold-divider b {
+  font-weight: 400;
+  font-size: 15px;
+  color: #ffe4a6;
+}
+
+.madal-invitation-copy {
+  margin: 0;
+
+  color: #f1d7a3;
+  font-family: Georgia, serif;
+  font-size: clamp(11px, 1.2vw, 14px);
+  line-height: 1.7;
+}
+
+.madal-tamil-flourish {
+  margin: 12px 0 0;
+
+  color: #ffdfa0;
+  font-size: clamp(10px, 1.1vw, 13px);
+  letter-spacing: 1px;
+}
+
+/* BOTTOM PAPER DECORATION */
+.madal-bottom-decoration {
+  position: absolute;
+  z-index: 1;
+
+  bottom: 7px;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+
+  color: #f0cf8b;
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+/* BOTTOM WOODEN ROLLER */
+.madal-bottom-rod {
+  position: absolute;
+  z-index: 6;
+
+  top: 60px;
+  left: -2.5%;
+
+  width: 105%;
+  height: 22px;
+
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+/* BOTTOM ROLLER ENDS */
+.madal-bottom-rod span {
+  position: absolute;
+  top: -4px;
+
+  width: 26px;
+  height: 28px;
+
+  border: 2px solid #e5bd72;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff5d2,
+    #d4a653 55%,
+    #75471f
+  );
+}
+
+.madal-bottom-rod span:first-child {
+  left: -12px;
+}
+
+.madal-bottom-rod span:last-child {
+  right: -12px;
+}
+
+/* TASSEL */
+.madal-pull-tassel {
+  position: absolute;
+  z-index: 10;
+
+  top: 61px;
+  left: 50%;
+
+  width: 42px;
+  height: 88px;
+  margin-left: -21px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  cursor: grab;
+  touch-action: none;
+
+  filter: drop-shadow(0 3px 5px rgba(38, 23, 9, 0.4));
+}
+
+.madal-pull-tassel:active,
+.madal-pull-tassel.is-pulling {
+  cursor: grabbing;
+}
+
+.tassel-thread {
+  width: 2px;
+  height: 22px;
+
+  background: linear-gradient(
+    90deg,
+    #805326,
+    #ffe7aa,
+    #a57537
+  );
+}
+
+.tassel-jewel {
+  width: 19px;
+  height: 19px;
+
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  color: #fff4d0;
+  font-size: 11px;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff5d0,
+    #d6a34f 60%,
+    #75451f
+  );
+
+  border: 1px solid #f3d795;
+}
+
+.tassel-drop {
+  width: 19px;
+  height: 25px;
+
+  margin-top: -1px;
+  border-radius: 50% 50% 45% 45%;
+
+  background: linear-gradient(
+    90deg,
+    #805025,
+    #e6c47c 30%,
+    #fff0bd 50%,
+    #a36d30
+  );
+}
+
+.tassel-fringe {
+  width: 26px;
+  height: 24px;
+
+  margin-top: -3px;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #a57536 0 2px,
+    #f0d28f 2px 4px
+  );
+
+  clip-path: polygon(
+    0 0, 100% 0, 90% 100%, 75% 65%,
+    60% 100%, 50% 65%, 35% 100%,
+    20% 65%, 10% 100%
+  );
+}
+
+/* INSTRUCTIONS */
+.madal-instruction {
+  position: absolute;
+  z-index: 12;
+
+  bottom: max(32px, env(safe-area-inset-bottom));
+  left: 12px;
+  right: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  text-align: center;
+
+  color: #fff7e5;
+  text-shadow: 0 2px 7px rgba(20, 12, 5, 0.9);
+}
+
+.madal-instruction p {
+  margin: 0;
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #fff0cf;
+}
+
+.madal-instruction > span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #f2d49b;
+}
+
+.madal-instruction button:not(.madal-continue) {
+  border: 0;
+  background: transparent;
+
+  color: #ffdfa0;
+  font-size: 12px;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  cursor: pointer;
+}
+
+.madal-continue {
+  padding: 13px 25px;
+
+  border: 1px solid #e5c47d;
+  border-radius: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #4b101c,
+    #812034,
+    #a4773d
+  );
+
+  color: #fff1ce;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+
+  box-shadow:
+    0 5px 18px rgba(30, 18, 7, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+  cursor: pointer;
+}
+
+.madal-continue span {
+  margin-left: 9px;
+}
+
+/* SIDE LAMPS */
+.madal-side-lamp {
+  position: absolute;
+  z-index: 1;
+
+  bottom: 15%;
+  width: clamp(42px, 6vw, 76px);
+  max-height: 130px;
+
+  object-fit: contain;
+  opacity: 0.92;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 5px 8px rgba(25, 14, 5, 0.4));
+}
+
+.madal-side-lamp.left {
+  left: 4%;
+}
+
+.madal-side-lamp.right {
+  right: 4%;
+}
+
+/* FALLING PETALS */
+.madal-falling-petal {
+  position: absolute;
+  z-index: 11;
+
+  top: -25px;
+  width: 9px;
+  height: 13px;
+
+  border-radius: 80% 10% 80% 10%;
+
+  background: linear-gradient(
+    135deg,
+    #fff0d0,
+    #e7a4a5
+  );
+
+  pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .madal-screen {
+    --paper-height: min(350px, 44dvh);
+    --madal-width: min(80vw, 365px);
+  }
+
+  .madal-composition {
+    width: var(--madal-width);
+    height: calc(var(--paper-height) + 100px);
+    margin-top: -10px;
+  }
+
+  .madal-content {
+    padding: 22px 12px 18px;
+  }
+
+  .madal-lotus-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .madal-names {
+    font-size: clamp(25px, 7vw, 35px);
+  }
+
+  .madal-side-lamp {
+    width: 43px;
+    bottom: 18%;
+  }
+
+  .madal-side-lamp.left {
+    left: 1%;
+  }
+
+  .madal-side-lamp.right {
+    right: 1%;
+  }
+
+  .madal-instruction {
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+
+/* SHORT SCREENS */
+@media (max-height: 650px) {
+  .madal-screen {
+    --paper-height: min(285px, 39dvh);
+  }
+
+  .madal-instruction {
+    bottom: 10px;
+  }
+
+  .madal-side-lamp {
+    width: 38px;
+    bottom: 10%;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .madal-falling-petal {
+    display: none;
+  }
+}
+
+.envelope-lotus-border {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: 32%;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =================================
+   RESPONSIVE BRIDE & GROOM NAMES
+================================= */
+
+.couple-names {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.couple-names h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: Kavivanar, cursive;
+  font-size: clamp(25px, 5vw, 54px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.couple-names .bride-name,
+.couple-names .groom-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  font-size: inherit;
+  line-height: 1.2;
+  text-align: center;
+
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.couple-names .ampersand {
+  display: block;
+  width: 100%;
+
+  font-family: Georgia, serif;
+  font-size: 0.72em;
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1;
+
+  color: var(--gold);
+  text-align: center;
+}
+
+.couple-names p {
+  margin: 12px 0 0;
+  font-size: clamp(1px, 2vw, 19px);
+  text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .couple-names {
+    padding: 0 8px;
+  }
+
+  .couple-names h1 {
+    font-size: clamp(25px, 7vw, 38px);
+    gap: 4px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .couple-names h1 {
+    font-size: 25px;
+  }
+}
+
+/* Background fits each name individually */
+.madal-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.madal-names span {
+  display: table;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 18px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(230, 189, 99, 0.20),
+    rgba(230, 189, 99, 0.30),
+    rgba(230, 189, 99, 0.20),
+    transparent
+  );
+
+  border-top: 1px solid rgba(230, 189, 99, 0.65);
+  border-bottom: 1px solid rgba(230, 189, 99, 0.65);
+
+  border-radius: 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+}
+
+.madal-names i {
+  line-height: 1;
+  margin: 0;
+}
+
+
+/* NAME BACKGROUND — FIT TO TEXT */
+.madal-revealed-content h1.madal-names > span {
+  display: inline-block !important;
+  width: fit-content !important;
+  max-width: 100%;
+  padding: 5px 20px;
+  margin: 0 auto;
+
+  background: rgba(230, 189, 99, 0.20);
+  border-top: 1px solid #e6bd63;
+  border-bottom: 1px solid #e6bd63;
+  border-radius: 8px;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Preserve existing name text color */
+.madal-revealed-content h1.madal-names {
+  color: #ffdfa0 !important;
+}
+
+.madal-revealed-content h1.madal-names > span {
+  color: inherit !important;
+}
+
+
+
+/* =================================
+   GETTING MARRIED CARD
+   Responsive couple names and text
+================================= */
+
+.card:has(.couple-names) {
+  width: min(92%, 380px);
+  padding: clamp(22px, 4vw, 32px) clamp(16px, 4vw, 26px);
+  text-align: center;
+}
+
+.couple-names {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+
+.couple-names h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: Kavivanar, cursive;
+  font-size: clamp(22px, 4.2vw, 40px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.couple-names .bride-name,
+.couple-names .groom-name {
+  display: block;
+  width: auto;
+  max-width: 100%;
+
+  font-size: inherit;
+  line-height: 1.2;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.couple-names .ampersand {
+  display: block;
+  width: auto;
+
+  font-family: Georgia, serif;
+  font-size: 0.7em;
+  font-weight: normal;
+  font-style: italic;
+  line-height: 1;
+
+  color: var(--gold);
+  text-align: center;
+}
+
+.couple-names p {
+  margin: 12px 0 0;
+  font-family: Eczar, serif;
+  font-size: clamp(14px, 2.5vw, 18px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .card:has(.couple-names) {
+    width: min(90%, 350px);
+    padding: 24px 16px;
+  }
+
+  .couple-names h1 {
+    font-size: clamp(22px, 6vw, 32px);
+    gap: 3px;
+  }
+
+  .couple-names p {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+  .card:has(.couple-names) {
+    width: 92%;
+    padding: 20px 12px;
+  }
+
+  .couple-names h1 {
+    font-size: 22px;
+  }
+
+  .couple-names p {
+    font-size: 14px;
+  }
+}
